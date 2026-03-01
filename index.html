@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nieukv Chicken Products — Farm Fresh, Delivered to You</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:       #2d1b0e;
+      --accent:        #c8890a;
+      --accent-light:  #f5a82a;
+      --bg:            #fdf8f2;
+      --bg-alt:        #f5ede0;
+      --text:          #3d2b1f;
+      --text-muted:    #7a6052;
+      --card-bg:       #fffaf3;
+      --border:        #e8d5c0;
+      --green:         #4a7a35;
+      --white:         #ffffff;
+      --font:          'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(45, 27, 14, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200, 137, 10, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-logo span { color: var(--accent-light); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent-light); text-decoration: none; }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        rgba(45, 27, 14, 0.88) 0%,
+        rgba(45, 27, 14, 0.70) 55%,
+        rgba(74, 122, 53, 0.50) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 120px 2rem 80px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent-light);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 2px;
+      background: var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-name span { color: var(--accent-light); }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .hero-desc {
+      max-width: 540px;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(200, 137, 10, 0.45);
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.8rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.8rem 1.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      border: none;
+    }
+
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); text-decoration: none; }
+
+    .btn-primary { background: var(--accent); color: var(--white); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-light);
+      border: 2px solid rgba(200, 137, 10, 0.6);
+    }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-wa { background: #25d366; color: var(--white); }
+
+    /* ===== SECTION SHARED ===== */
+    section { padding: 90px 2rem 70px; }
+
+    .section-inner { max-width: 1020px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== PRODUCTS ===== */
+    #products { background: var(--bg); border-top: 1px solid var(--border); }
+
+    .products-intro {
+      max-width: 600px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(200, 137, 10, 0.12);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-alt);
+    }
+
+    .product-body { padding: 1.3rem; }
+
+    .product-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-desc {
+      font-size: 0.865rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--bg-alt); border-top: 1px solid var(--border); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      height: 400px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(45, 27, 14, 0.1);
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .values-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .values-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .values-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ===== HOW TO ORDER ===== */
+    #order { background: var(--bg); border-top: 1px solid var(--border); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .step-card:hover { border-color: var(--accent); }
+
+    .step-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.7rem;
+      opacity: 0.5;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .step-desc {
+      font-size: 0.855rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .banking-box {
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+    }
+
+    .banking-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .banking-icon {
+      font-size: 1.5rem;
+    }
+
+    .banking-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-light);
+    }
+
+    .banking-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .banking-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 0.3rem;
+    }
+
+    .banking-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .banking-note {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.4);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.25rem;
+    }
+
+    /* ===== DELIVERY ===== */
+    #delivery { background: var(--bg-alt); border-top: 1px solid var(--border); }
+
+    .delivery-intro {
+      max-width: 680px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1.75rem;
+    }
+
+    .loc-tabs {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .loc-tab {
+      flex: 1;
+      min-width: 130px;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.9rem 1.25rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+      text-align: center;
+    }
+
+    .loc-tab:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .loc-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .map-frame-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      height: 420px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(45, 27, 14, 0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .delivery-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--bg); border-top: 1px solid var(--border); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-intro {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+
+    .contact-links li {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .contact-links li a { color: var(--text); transition: color 0.2s; font-weight: 500; }
+    .contact-links li a:hover { color: var(--accent); text-decoration: none; }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .contact-wa-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25d366;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .contact-wa-cta:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+      outline: none;
+      resize: none;
+    }
+
+    .form-group select { cursor: pointer; }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--accent); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    footer a { color: var(--accent-light); }
+    footer strong { color: rgba(255, 255, 255, 0.7); }
+
+    .footer-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 2px;
+      background: rgba(200, 137, 10, 0.4);
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    /* ===== ORDER BUTTON (on product cards) ===== */
+    .order-btn {
+      width: 100%;
+      margin-top: 1rem;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 0.7rem 1.25rem;
+      font-family: var(--font);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .order-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ===== ORDER MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(45, 27, 14, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(45, 27, 14, 0.28);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.5rem 1.5rem 0;
+      gap: 1rem;
+    }
+
+    .modal-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .modal-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+      padding: 0;
+      flex-shrink: 0;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--primary); }
+
+    .modal-body {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-price-row {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .modal-price-row strong {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-left: 0.3rem;
+    }
+
+    .modal-notice {
+      background: #fff8e6;
+      border: 1px solid #e8c84a;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.875rem;
+      color: #7a5c00;
+      line-height: 1.6;
+    }
+
+    .modal-contact-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .modal-contact-actions .btn {
+      flex: 1;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qty-control button {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .qty-control button:hover { background: var(--border); border-color: var(--accent); }
+
+    .qty-control input {
+      width: 72px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem;
+      font-size: 1rem;
+      font-family: var(--font);
+      color: var(--primary);
+      font-weight: 600;
+      outline: none;
+    }
+
+    .qty-control input:focus { border-color: var(--accent); }
+
+    .modal-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-alt);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .modal-total-row strong {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .modal-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem 1.5rem;
+      justify-content: flex-end;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 820px) {
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .banking-rows { grid-template-columns: 1fr 1fr; }
+      .about-img-wrap { height: 260px; }
+      .map-frame-wrap { height: 320px; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.78rem; letter-spacing: 0.5px; }
+      .nav-links li:nth-child(n+5) { display: none; }
+      .section-title { font-size: 1.75rem; }
+      .banking-rows { grid-template-columns: 1fr; }
+      nav { padding: 0 1rem; }
+      .loc-tab { min-width: calc(50% - 0.5rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <div class="nav-logo">Nieukv <span>Chicken</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">Our Farm</a></li>
+      <li><a href="#order">How to Order</a></li>
+      <li><a href="#delivery">Delivery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home">
+    <div class="hero-bg">
+      <img src="https://picsum.photos/seed/chickenfarm2024/1400/800" alt="Chicken farm" />
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Garden Route, Western Cape</p>
+      <h1 class="hero-name">Nieukv<br /><span>Chicken Products</span></h1>
+      <p class="hero-tagline">Farm Fresh — From Our Flock to Your Family</p>
+      <p class="hero-desc">
+        We raise our chickens with care and pride on our Garden Route farm.
+        From wholesome chicken pieces to golden eggs, raw honey, and rich fertilizer —
+        everything we produce is natural, quality-assured, and delivered fresh to your door.
+      </p>
+      <div class="hero-badges">
+        <span class="badge">🐔 Fresh &amp; Frozen Chicken</span>
+        <span class="badge">🥚 Farm Eggs</span>
+        <span class="badge">🍯 Honey</span>
+        <span class="badge">🌱 Fertilizer</span>
+        <span class="badge">📦 George · Mossel Bay · Knysna · Riversdale</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary">View Products</a>
+        <a href="#order" class="btn btn-outline">How to Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section id="products">
+    <div class="section-inner">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our Products</h2>
+      <div class="divider"></div>
+      <p class="products-intro">
+        All our products come straight from the farm — no middlemen, no unnecessary additives.
+        We take pride in the quality of every item we sell, whether it's a whole chicken,
+        a dozen eggs, or a jar of raw honey.
+      </p>
+
+      <div class="products-grid">
+
+        <div class="product-card">
+          <img class="product-img" src="Fresh%20Chickens.png" alt="Fresh chicken pieces" />
+          <div class="product-body">
+            <div class="product-tag">Poultry</div>
+            <div class="product-name">Fresh Chicken</div>
+            <p class="product-desc">
+              Freshly slaughtered and prepared on the farm. Available as whole birds or
+              cut into portions — braai packs, soup packs, thighs, drumsticks, and more.
+              Order ahead for guaranteed freshness.
+            </p>
+            <button class="order-btn" onclick="openOrderModal('fresh-chicken')">🛒 Order &amp; Pay</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="Frozen%20goods.png" alt="Frozen chicken pieces" />
+          <div class="product-body">
+            <div class="product-tag">Poultry</div>
+            <div class="product-name">Frozen Chicken</div>
+            <p class="product-desc">
+              Same great quality as our fresh range, flash-frozen to lock in nutrients
+              and flavour. Perfect for stocking up. Available in bulk packs for families
+              and catering.
+            </p>
+            <button class="order-btn" onclick="openOrderModal('frozen-chicken')">🛒 Order &amp; Pay</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="Eggs.png" alt="Farm eggs" />
+          <div class="product-body">
+            <div class="product-tag">Eggs</div>
+            <div class="product-name">Free-Range Farm Eggs</div>
+            <p class="product-desc">
+              Rich, golden-yolked eggs from our free-range hens. Sold by the dozen or
+              in trays of 30. You can taste the difference that happy, healthy hens make.
+            </p>
+            <button class="order-btn" onclick="openOrderModal('eggs')">🛒 Order &amp; Pay</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="Honey.png" alt="Raw honey" />
+          <div class="product-body">
+            <div class="product-tag">Honey</div>
+            <div class="product-name">Raw Farm Honey</div>
+            <p class="product-desc">
+              Pure, unprocessed honey harvested from our own hives. No additives, no
+              heating — just natural goodness straight from the comb, available in
+              250 g, 500 g, and 1 kg jars.
+            </p>
+            <button class="order-btn" onclick="openOrderModal('honey')">🛒 Order &amp; Pay</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="Fertilizer.png" alt="Organic fertilizer" />
+          <div class="product-body">
+            <div class="product-tag">Garden &amp; Agriculture</div>
+            <div class="product-name">Organic Fertilizer</div>
+            <p class="product-desc">
+              Nutrient-rich chicken manure compost, ideal for vegetable gardens,
+              orchards, and large-scale farming. Available in bags or bulk. Give your
+              soil the natural boost it deserves.
+            </p>
+            <button class="order-btn" onclick="openOrderModal('fertilizer')">🛒 Order &amp; Pay</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+
+        <div class="about-img-wrap">
+          <img src="A%20Family%20Farm%2C%20Built%20on%20Care%20Farm%20Photo.png" alt="Our farm" />
+        </div>
+
+        <div class="about-text">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">A Family Farm, Built on Care</h2>
+          <div class="divider"></div>
+          <p>
+            Nieukv Chicken Products is a proudly South African family farm nestled in the
+            heart of the Garden Route. We've dedicated ourselves to raising chickens the
+            right way — with space to roam, natural feed, and genuine care every single day.
+          </p>
+          <p>
+            Over the years we've grown from a small backyard operation into a trusted
+            supplier for families and businesses across the Western Cape. Our philosophy
+            is simple: treat your animals well, and the quality speaks for itself.
+          </p>
+          <ul class="values-list">
+            <li>Humanely raised, free-range poultry</li>
+            <li>No growth hormones or unnecessary additives</li>
+            <li>Locally sourced feed where possible</li>
+            <li>Supporting the Garden Route community</li>
+            <li>Sustainable farming practices</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW TO ORDER ===== -->
+  <section id="order">
+    <div class="section-inner">
+      <p class="section-label">Simple Process</p>
+      <h2 class="section-title">How to Order</h2>
+      <div class="divider"></div>
+
+      <div class="steps-grid">
+
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-title">Choose Your Products</div>
+          <p class="step-desc">
+            Browse our product range and decide what you'd like. Contact us for
+            availability, quantities, and current pricing.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-title">Contact Us</div>
+          <p class="step-desc">
+            Reach out via WhatsApp or phone to place your order. We'll confirm
+            availability, provide a quote, and arrange a convenient delivery day.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-title">Make Payment</div>
+          <p class="step-desc">
+            Pay via EFT using the banking details below. Use your name and phone
+            number as the payment reference so we can match your order.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-title">Receive Your Order</div>
+          <p class="step-desc">
+            Once payment is confirmed, we'll pack your order fresh and deliver it
+            on the agreed date to your area. Cold-chain handled with care.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Banking Details -->
+      <div class="banking-box">
+        <div class="banking-header">
+          <span class="banking-icon">🏦</span>
+          <div class="banking-title">Banking Details — EFT Payment</div>
+        </div>
+        <div class="banking-rows">
+          <div>
+            <div class="banking-label">Bank</div>
+            <div class="banking-value">First National Bank</div>
+          </div>
+          <div>
+            <div class="banking-label">Account Number</div>
+            <div class="banking-value">6286 113x xxxx</div>
+          </div>
+          <div>
+            <div class="banking-label">Account Type</div>
+            <div class="banking-value">Cheque / Current</div>
+          </div>
+          <div>
+            <div class="banking-label">Branch Code</div>
+            <div class="banking-value">250 655</div>
+          </div>
+          <div>
+            <div class="banking-label">Reference</div>
+            <div class="banking-value">Your Name + Number</div>
+          </div>
+        </div>
+        <p class="banking-note">
+          ⚠️ Please send proof of payment via WhatsApp to <strong style="color:rgba(255,255,255,0.7)">083 376 2351</strong> after making your EFT.
+          Orders are only confirmed once payment has been received and verified.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== DELIVERY ===== -->
+  <section id="delivery">
+    <div class="section-inner">
+      <p class="section-label">We Come to You</p>
+      <h2 class="section-title">Delivery Areas</h2>
+      <div class="divider"></div>
+      <p class="delivery-intro">
+        We deliver across the Garden Route on scheduled delivery days. Click a location
+        below to explore it on the map, then contact us to confirm your order and delivery date.
+      </p>
+
+      <div class="loc-tabs">
+        <button class="loc-tab active" onclick="setLocation(this, 'George,+Western+Cape,+South+Africa')">📍 George</button>
+        <button class="loc-tab" onclick="setLocation(this, 'Mossel+Bay,+Western+Cape,+South+Africa')">📍 Mossel Bay</button>
+        <button class="loc-tab" onclick="setLocation(this, 'Knysna,+Western+Cape,+South+Africa')">📍 Knysna</button>
+        <button class="loc-tab" onclick="setLocation(this, 'Riversdale,+Western+Cape,+South+Africa')">📍 Riversdale</button>
+      </div>
+
+      <div class="map-frame-wrap">
+        <iframe
+          id="delivery-map"
+          src="https://maps.google.com/maps?q=George,+Western+Cape,+South+Africa&output=embed"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="delivery-note">
+        <strong>Not in these areas?</strong> Give us a call — we may still be able to arrange delivery or a convenient collection point near you.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="divider"></div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <p class="contact-intro">
+            Ready to order or just have a question? Reach out via WhatsApp for the
+            fastest response, or give us a call. We're happy to help you find the
+            right products for your needs.
+          </p>
+          <ul class="contact-links">
+            <li>
+              <span class="contact-icon">📞</span>
+              <a href="tel:0833762351">083 376 2351</a>
+            </li>
+            <li>
+              <span class="contact-icon">📍</span>
+              <span>Garden Route, Western Cape, South Africa</span>
+            </li>
+            <li>
+              <span class="contact-icon">🚚</span>
+              <span>Delivering to George, Mossel Bay, Knysna &amp; Riversdale</span>
+            </li>
+          </ul>
+          <a
+            href="https://wa.me/27833762351"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-wa-cta"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 083 123 4567" required />
+          </div>
+          <div class="form-group">
+            <label for="area">Delivery Area</label>
+            <select id="area" name="area" required>
+              <option value="" disabled selected>Select your area</option>
+              <option value="George">George</option>
+              <option value="Mossel Bay">Mossel Bay</option>
+              <option value="Knysna">Knysna</option>
+              <option value="Riversdale">Riversdale</option>
+              <option value="Other">Other (specify in message)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="products">Products I'm Interested In</label>
+            <select id="products" name="products">
+              <option value="" disabled selected>Select a product</option>
+              <option value="Fresh Chicken">Fresh Chicken Pieces</option>
+              <option value="Frozen Chicken">Frozen Chicken Pieces</option>
+              <option value="Eggs">Farm Eggs</option>
+              <option value="Honey">Raw Honey</option>
+              <option value="Fertilizer">Organic Fertilizer</option>
+              <option value="Multiple">Multiple Products</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us what you need — quantities, delivery preferences, questions…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Send Enquiry</button>
+          <p id="form-status" style="font-size:0.85rem; display:none; margin-top:0.5rem;"></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ORDER MODAL ===== -->
+  <div id="order-modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal">
+
+      <div class="modal-header">
+        <div>
+          <div class="modal-tag" id="modal-tag"></div>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <div class="modal-subtitle" id="modal-subtitle"></div>
+        </div>
+        <button class="modal-close" onclick="closeModalDirect()">&times;</button>
+      </div>
+
+      <!-- Panel A: full PayFast checkout (shown when price is set) -->
+      <div id="modal-checkout" class="modal-body">
+        <div class="modal-price-row">Unit price: <strong id="modal-unit-price"></strong></div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <div class="qty-control">
+            <button type="button" onclick="changeQty(-1)">−</button>
+            <input type="number" id="modal-qty" value="1" min="1" max="999" oninput="updateTotal()" />
+            <button type="button" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div class="modal-total-row">
+          <span>Total</span>
+          <strong id="modal-total">R 0.00</strong>
+        </div>
+        <div class="modal-divider"></div>
+        <div class="form-group">
+          <label for="pf-name">First Name *</label>
+          <input type="text" id="pf-name" placeholder="Jane" />
+        </div>
+        <div class="form-group">
+          <label for="pf-lastname">Last Name</label>
+          <input type="text" id="pf-lastname" placeholder="Smith" />
+        </div>
+        <div class="form-group">
+          <label for="pf-email">Email Address *</label>
+          <input type="email" id="pf-email" placeholder="jane@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="pf-phone">Phone Number</label>
+          <input type="tel" id="pf-phone" placeholder="083 123 4567" />
+        </div>
+      </div>
+
+      <!-- Panel B: contact fallback (shown when price is not yet set) -->
+      <div id="modal-contact" class="modal-body" style="display:none">
+        <div class="modal-notice">
+          <strong>Pricing coming soon!</strong> We're finalising online pricing for this product.
+          In the meantime, contact us directly and we'll get your order sorted quickly.
+        </div>
+        <div class="modal-contact-actions">
+          <a href="tel:0833762351" class="btn btn-outline">📞 Call Us</a>
+          <a id="modal-wa-link" href="https://wa.me/27833762351" target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Footer A: PayFast submit -->
+      <div class="modal-footer" id="modal-footer-checkout">
+        <button class="btn btn-outline" onclick="closeModalDirect()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitToPayFast()">Pay via PayFast</button>
+      </div>
+
+      <!-- Footer B: close only -->
+      <div class="modal-footer" id="modal-footer-contact" style="display:none">
+        <button class="btn btn-outline" style="width:100%" onclick="closeModalDirect()">Close</button>
+      </div>
+
+      <!-- Hidden PayFast form — submitted programmatically -->
+      <form id="payfast-form" method="POST" style="display:none">
+        <input type="hidden" name="merchant_id"   id="pf-merchant-id" />
+        <input type="hidden" name="merchant_key"  id="pf-merchant-key" />
+        <input type="hidden" name="return_url"    id="pf-return-url" />
+        <input type="hidden" name="cancel_url"    id="pf-cancel-url" />
+        <input type="hidden" name="name_first"    id="pf-form-name" />
+        <input type="hidden" name="name_last"     id="pf-form-lastname" />
+        <input type="hidden" name="email_address" id="pf-form-email" />
+        <input type="hidden" name="cell_number"   id="pf-form-phone" />
+        <input type="hidden" name="m_payment_id"  id="pf-payment-id" />
+        <input type="hidden" name="amount"        id="pf-amount" />
+        <input type="hidden" name="item_name"     id="pf-item-name" />
+        <input type="hidden" name="item_description" id="pf-item-desc" />
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <strong>Nieukv Chicken Products</strong>
+      <div class="footer-divider"></div>
+      <p>
+        Garden Route, Western Cape, South Africa<br />
+        <a href="tel:0833762351">083 376 2351</a> &nbsp;·&nbsp;
+        <a href="https://wa.me/27833762351" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </p>
+      <div class="footer-divider"></div>
+      <p>&copy; <span id="year"></span> Nieukv Chicken Products. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== JS ===== -->
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    function updateActiveLink() {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 80;
+        if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    updateActiveLink();
+
+    // ===== PAYFAST CONFIG =====
+    // TODO: Replace with your actual credentials once your PayFast account is created
+    // Sign up at https://www.payfast.co.za
+    const PAYFAST = {
+      sandbox:      true,                  // ← set to false when going live
+      merchant_id:  'YOUR_MERCHANT_ID',    // ← from your PayFast dashboard
+      merchant_key: 'YOUR_MERCHANT_KEY',   // ← from your PayFast dashboard
+      return_url:   window.location.href,  // redirect after successful payment
+      cancel_url:   window.location.href,  // redirect if customer cancels
+    };
+
+    // ===== PRODUCT CATALOG =====
+    // TODO: Set actual prices (in ZAR) once confirmed with client.
+    // Products with price: 0 show the "contact us" fallback instead of PayFast.
+    const CATALOG = {
+      'fresh-chicken':  { name: 'Fresh Chicken',     tag: '🐔 Poultry',        unit: 'per kg',       price: 0 },
+      'frozen-chicken': { name: 'Frozen Chicken',     tag: '🐔 Poultry',        unit: 'per kg',       price: 0 },
+      'eggs':           { name: 'Farm Eggs',          tag: '🥚 Eggs',           unit: 'per dozen',    price: 0 },
+      'honey':          { name: 'Raw Farm Honey',     tag: '🍯 Honey',          unit: 'per 500g jar', price: 0 },
+      'fertilizer':     { name: 'Organic Fertilizer', tag: '🌱 Garden & Agri',  unit: 'per bag',      price: 0 },
+    };
+
+    let currentProduct = null;
+
+    function openOrderModal(productId) {
+      currentProduct = CATALOG[productId];
+      if (!currentProduct) return;
+
+      const hasPricing = currentProduct.price > 0;
+
+      document.getElementById('modal-tag').textContent      = currentProduct.tag;
+      document.getElementById('modal-title').textContent    = currentProduct.name;
+      document.getElementById('modal-subtitle').textContent = currentProduct.unit;
+
+      // Toggle panels
+      document.getElementById('modal-checkout').style.display        = hasPricing ? 'flex' : 'none';
+      document.getElementById('modal-contact').style.display         = hasPricing ? 'none' : 'flex';
+      document.getElementById('modal-footer-checkout').style.display = hasPricing ? 'flex' : 'none';
+      document.getElementById('modal-footer-contact').style.display  = hasPricing ? 'none' : 'flex';
+
+      if (hasPricing) {
+        document.getElementById('modal-unit-price').textContent = `R ${currentProduct.price.toFixed(2)} ${currentProduct.unit}`;
+        document.getElementById('modal-qty').value = 1;
+        updateTotal();
+      } else {
+        // Pre-fill WhatsApp with product context
+        const waText = encodeURIComponent(`Hi! I'd like to order: ${currentProduct.name}. Please let me know the price and availability.`);
+        document.getElementById('modal-wa-link').href = `https://wa.me/27833762351?text=${waText}`;
+      }
+
+      document.getElementById('order-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      if (e.target !== document.getElementById('order-modal')) return;
+      closeModalDirect();
+    }
+
+    function closeModalDirect() {
+      document.getElementById('order-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function changeQty(delta) {
+      const input = document.getElementById('modal-qty');
+      input.value = Math.max(1, (parseInt(input.value) || 1) + delta);
+      updateTotal();
+    }
+
+    function updateTotal() {
+      if (!currentProduct) return;
+      const qty = parseInt(document.getElementById('modal-qty').value) || 1;
+      document.getElementById('modal-total').textContent = `R ${(currentProduct.price * qty).toFixed(2)}`;
+    }
+
+    function submitToPayFast() {
+      const name  = document.getElementById('pf-name').value.trim();
+      const email = document.getElementById('pf-email').value.trim();
+      if (!name || !email) { alert('Please enter your first name and email address to proceed.'); return; }
+
+      const qty    = parseInt(document.getElementById('modal-qty').value) || 1;
+      const amount = (currentProduct.price * qty).toFixed(2);
+      const ref    = `NCP-${Date.now()}`;
+
+      const form   = document.getElementById('payfast-form');
+      form.action  = PAYFAST.sandbox
+        ? 'https://sandbox.payfast.co.za/eng/process'
+        : 'https://www.payfast.co.za/eng/process';
+
+      document.getElementById('pf-merchant-id').value  = PAYFAST.merchant_id;
+      document.getElementById('pf-merchant-key').value = PAYFAST.merchant_key;
+      document.getElementById('pf-return-url').value   = PAYFAST.return_url;
+      document.getElementById('pf-cancel-url').value   = PAYFAST.cancel_url;
+      document.getElementById('pf-form-name').value    = name;
+      document.getElementById('pf-form-lastname').value = document.getElementById('pf-lastname').value.trim();
+      document.getElementById('pf-form-email').value   = email;
+      document.getElementById('pf-form-phone').value   = document.getElementById('pf-phone').value.trim();
+      document.getElementById('pf-payment-id').value   = ref;
+      document.getElementById('pf-amount').value       = amount;
+      document.getElementById('pf-item-name').value    = `${currentProduct.name} x${qty}`;
+      document.getElementById('pf-item-desc').value    = `${qty} ${currentProduct.unit} — Nieukv Chicken Products`;
+
+      form.submit();
+    }
+
+    // Delivery map — swap location on tile click
+    function setLocation(btn, query) {
+      document.querySelectorAll('.loc-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('delivery-map').src =
+        `https://maps.google.com/maps?q=${query}&output=embed`;
+    }
+
+    // Contact form
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('form-status');
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      // Build WhatsApp message as fallback
+      const name = form.name.value;
+      const phone = form.phone.value;
+      const area = form.area.value;
+      const products = form.products.value;
+      const message = form.message.value;
+
+      const waText = encodeURIComponent(
+        `Hi Nieukv Chicken Products!\n\nName: ${name}\nPhone: ${phone}\nArea: ${area}\nInterested in: ${products}\n\n${message}`
+      );
+
+      status.innerHTML = `Thanks, ${name}! We'll be in touch soon. You can also <a href="https://wa.me/27833762351?text=${waText}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">chat on WhatsApp</a> for a faster response.`;
+      status.style.color = 'var(--text-muted)';
+      status.style.display = 'block';
+
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = 'Send Enquiry';
+    }
+  </script>
+
+</body>
+</html>
